@@ -181,21 +181,21 @@ class DashboardServiceTest extends WebTestCase
 
         // Cas 1 : 5 années exactement
         $hiringDate1 = $now->modify('-5 years');
-        $interval1 = $now->diff($hiringDate1);
+        $interval1 = $hiringDate1->diff($now);
         $expectedSeniority1 = $this->formatSeniorityFromInterval($interval1);
         $result1 = $userSeniorityService->getSeniority($hiringDate1);
         self::assertEquals($expectedSeniority1, $result1);
 
         // Cas 2 : 1 année et 3 mois
         $hiringDate2 = $now->modify('-1 year -3 months');
-        $interval2 = $now->diff($hiringDate2);
+        $interval2 = $hiringDate2->diff($now);
         $expectedSeniority2 = $this->formatSeniorityFromInterval($interval2);
         $result2 = $userSeniorityService->getSeniority($hiringDate2);
         self::assertEquals($expectedSeniority2, $result2);
 
         // Cas 3 : 10 jours
         $hiringDate3 = $now->modify('-10 days');
-        $interval3 = $now->diff($hiringDate3);
+        $interval3 = $hiringDate3->diff($now);
         $expectedSeniority3 = $this->formatSeniorityFromInterval($interval3);
         $result3 = $userSeniorityService->getSeniority($hiringDate3);
         self::assertEquals($expectedSeniority3, $result3);
@@ -208,14 +208,14 @@ class DashboardServiceTest extends WebTestCase
 
         // Cas 5 : 50 années
         $hiringDate5 = $now->modify('-50 years');
-        $interval5 = $now->diff($hiringDate5);
+        $interval5 = $hiringDate5->diff($now);
         $expectedSeniority5 = $this->formatSeniorityFromInterval($interval5);
         $result5 = $userSeniorityService->getSeniority($hiringDate5);
         self::assertEquals($expectedSeniority5, $result5);
 
         // Cas 6 : 3 années, 4 mois et 5 jours
         $hiringDate6 = $now->modify('-3 years -4 months -5 days');
-        $interval6 = $now->diff($hiringDate6);
+        $interval6 = $hiringDate6->diff($now);
         $expectedSeniority6 = $this->formatSeniorityFromInterval($interval6);
         $result6 = $userSeniorityService->getSeniority($hiringDate6);
         self::assertEquals($expectedSeniority6, $result6);
